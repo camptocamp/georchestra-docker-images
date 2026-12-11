@@ -7,3 +7,9 @@ ARG GID=999
 # change the www-data user and group ID
 RUN groupmod --gid ${GID} www-data && \
     usermod --non-unique --uid ${UID} --gid ${GID} www-data
+
+# Generated following the official image documentation,
+# see https://hub.docker.com/_/httpd#configuration
+# only using the same conventions as the php-apache image
+# for the documentRoot.
+COPY ./httpd-nophp.conf /usr/local/apache2/conf/httpd.conf
