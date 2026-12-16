@@ -1,4 +1,4 @@
-FROM debian:13.2
+FROM debian:13.8
 
 COPY build.sh /tmp/build.sh
 
