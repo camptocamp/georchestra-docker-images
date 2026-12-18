@@ -4,10 +4,6 @@ set -e
 
 apt update
 
-# The php-apache variants are based on the Apache2 debian package
-# Making sure we are uptodate with the distro
-apt -y upgrade
-
 # configure sendmail and php to use georchestra-smtp-svc as mail server
 apt install -y --no-install-recommends --no-install-suggests libpq-dev ssmtp
 sed -i "s/mailhub=mail/mailhub=georchestra-smtp-svc/" /etc/ssmtp/ssmtp.conf
